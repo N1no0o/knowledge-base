@@ -2,14 +2,16 @@
 title: 意外重启定案：NVIDIA 621.24 驱动 TDR 恢复失败（BugCheck 0x116）现场诊断法
 tags: [Windows, 崩溃诊断, BugCheck, 0x116, TDR, 显卡驱动, WER, RTX5070Ti, 排障]
 created: 2026-11-25
-updated: 2026-11-25
-source: deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md（6.0 KB，2026-11-24 23:34）｜原件 D:/AI/my_project/deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md
+updated: 2026-12-07
+source: deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md（8.7 KB，2026-12-06 22:33，含 12-06 复发续记）｜原件 D:/AI/my_project/deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md
 status: growing
 ---
 
 # 意外重启定案：NVIDIA 621.24 驱动 TDR 恢复失败（BugCheck 0x116）
 
 **一句话结论：无蓝屏界面的"自动重启"不是电源故障、也不是 Windows Update，本次直接原因是显卡驱动 TDR 恢复失败触发内核 BugCheck 0x116（VIDEO_TDR_ERROR，参数 3 = `0xC000009A` STATUS_INSUFFICIENT_RESOURCES）；深层原因是 NVIDIA 621.24 在 RTX 5070 Ti + 双 2K 高刷链路上的持续性不稳 —— 该版驱动 11-07 生效后 17 天内 3 次致命崩溃，且 11-19 重装同版本无效，因此处置方向是「回退驱动」而非「重装驱动」。**
+
+> 🔴 **2026-12-06 22:21 更新（第三次同型复现 + 首次拿到系统自身归因）**：同一 bugcheck（0x116）与**同一错误参数**（`0xC000009A`）在间隔 12 天后第三次出现，且本次捕获到 **WER Event 1019 直接点名 `nvlddmkm.sys`**。归因等级由「时间相关性推断」升级为「系统自身归因」，**「回退驱动」不再是预防性建议，而是软件层唯一尚未验证的处置项**。详见第八节。
 
 ## 一、判据链：怎么把"意外重启"定到显卡驱动
 
@@ -99,7 +101,47 @@ Get-ChildItem 'C:\ProgramData\Microsoft\Windows\WER\ReportQueue' -Directory |
 Get-WinEvent -FilterHashtable @{LogName='System'; ID=4101} -MaxEvents 20
 ```
 
-## 八、局限
+## 八、2026-12-06 复发：同型第三次 + WER 1019 首次点名驱动
+
+| 项 | 内容 |
+|---|---|
+| 崩溃 | 2026-12-06 **22:21:10**，49 s 后自动重启（22:21:59） |
+| BugCheck | **0x00000116** `(0xffffe50466ded010, 0xfffff80288692de0, 0xffffffffc000009a, 0x4)` |
+| 参数 3 | `0xC000009A` = STATUS_INSUFFICIENT_RESOURCES —— **与 11-24 那次完全相同** |
+| 转储 | `C:\Windows\Minidump\120626-11203-01.dmp`（7.2 MB） |
+| 运行时长 | 33 h 25 min（自 12-05 12:56 起） |
+
+**决定性证据 —— WER 1019 给出模块名**：
+
+```
+2026/12/6 22:22:10  Microsoft-Windows-WER-SystemErrorReporting  Event 1019
+计算机已从错误检查中重新启动。可能相关的驱动程序：nvlddmkm.sys.
+```
+
+**这是本条最值得记住的方法论收获**：此前三轮诊断只看 **Event 1001**（带 BugCheck 码 + dump 路径），只能推断"落在图形栈"；**Event 1019 是系统在崩溃后自行给出的驱动归因**，直接点名到具体内核模块。11-19 与 11-24 两次都没捕获到 1019（疑为队列清理或其他原因，未查明），本次首次拿到。
+
+⇒ **取证清单必须补 1019，且它优先于一切人工推断**：
+
+```powershell
+# WER 直接归因（比 1001 高一级：1001 给码，1019 给模块名）
+Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WER-SystemErrorReporting'; ID=1019} -MaxEvents 10
+```
+
+**累计计数（截至 12-06，图形子系统）**：0x116 **3**（11-19 / 11-24 / 12-06）｜0x141 **12**｜0x1B8 **31+**｜0xD1、0x133 各 1。驱动自 11-07 起始终为 **621.24（32.0.16.2124）**，期间只重装过一次同版本，**从未换版本**。
+
+**「12 天没复发」不是好转信号。** 11-24 之后 0x1B8/0x141 计数一度冻结，曾被读作"GPU 趋于平静"；本次复发证明那时只是**未触发**，不是**已消失**。⇒ **live dump 计数冻结不能作为"已修复"的证据**，只有当驱动版本或链路配置发生变更后计数归零，才能作为有效性判据。
+
+**与相邻两次重启的区分（避免把三件事算成一件）**：
+
+| 日期 | 性质 | 根因 | 是否同一问题 |
+|---|---|---|---|
+| 12-04 11:05 | 0x3B | HyperX NGENUITY 泄漏 71 GB 虚拟内存 | **否**，独立问题 |
+| 12-05 12:53 | 无转储硬挂 | 未知（无 WHEA、无日志） | 待定（可能图形/供电） |
+| 12-06 22:21 | 0x116 | **nvlddmkm.sys（1019 点名）** | **是，与 11-24 同源** |
+
+**结论更新**：在驱动版本未变更的前提下，同一 bugcheck + 同一错误参数三次复现，且系统已归因到具体模块 ⇒ **回退/更换驱动是排除软件层的必要动作**（第六节第 1 步升为唯一优先项）。若回退到 621.24 之前版本后仍出 0x116，才转向显卡本体与供电（12V-2×6 插接、PSU 余量、显存稳定性）。
+
+## 九、局限
 
 - `C:\Windows\Minidump` 与 `C:\Windows\LiveKernelReports` **需管理员权限**；本次在非提权会话完成，**转储内部模块栈未解析**。事件层证据已足以定因，但若要确认具体出错的驱动模块（`nvlddmkm+0x...`），仍需提权跑一次 `!analyze -v`。
 - 本次为单机样本（ASUS TUF B850M-PLUS WIFI / RTX 5070 Ti / 48GB DDR5-6000 / BIOS 1065），**"621.24 有缺陷"是这台机器的强相关结论，不是该版本的普适定论**。

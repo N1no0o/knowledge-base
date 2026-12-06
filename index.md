@@ -1,7 +1,7 @@
 # 索引
 
 > 本文件由 `tools/build_index.py` 自动生成，**请勿手改**。
-> 最后更新:2026-12-06 · 共 96 篇
+> 最后更新:2026-12-07 · 共 98 篇
 
 ## 业务与立项(`business`) · 44 篇
 
@@ -66,11 +66,11 @@
 - [dsh 插件体系 · 版本兼容闸门与可安装清单](notes/tooling/dsh-plugin-ecosystem.md) — 一句话结论：桌面版 dsh（0.2.0-rc.2）装插件只能走「设置 → 插件」（Electron 进程级独占 profile，CLI 会被回滚）；插件锚定的是… `growing`
 - [剪映路线（当前态 v2）—— 解除版本锁，只剩「导出」这一步必须人工](notes/tooling/jianying-draft-automation-route.md) — 一句话结论：原方案「必须把剪映锁在 6.8」的前提已经不成立——社区自维护分支 aoguai/pyJianYingDraft 已实现高版本草稿可逆读写（READ… `growing`
 - [大疆 Osmo Action 5 Pro 徒步素材 · 自动化剪辑与发布方案](notes/tooling/video-pipeline-action5pro-douyin-automation.md) — 一句话结论：整条链路拆四段，① 素材导入 / ② 自动粗剪 / ③ 配乐旁白前三段可全自动无人值守；第四段「发布抖音」对个人号做不到全自动——抖音官方视频发布能… `growing`
-- [开工前素材盘点（preaudit）· 口径与两次实跑数据](notes/tooling/vp-preaudit-material-inventory.md) — 一句话结论：vp/preaudit.py 能在约 2 分钟内把一批原片压成「可测事实表 + 人眼待确认清单」，但统计量只能决定"能不能剪"，决定不了"凭什么好看… `growing`
+- [开工前素材盘点（preaudit）· 口径与四次实跑数据](notes/tooling/vp-preaudit-material-inventory.md) — 一句话结论：vp/preaudit.py 能在约 2 分钟内把一批原片压成「可测事实表 + 人眼待确认清单」，但统计量只能决定"能不能剪"，决定不了"凭什么好看… `growing`
 - [技能一致性体检 · 把技能里的「实测」断言逐条真跑（2026-09-27）](notes/tooling/skill-env-consistency-audit-20260927.md) — 一句话结论：体检方法是「把 SKILL.md 里每一条『实测』断言拆出来、逐条对本机真跑一次」；结果是自建的 multi-agent-cli-orchestra… `growing`
 - [达芬奇 Resolve 免费版 · 脚本自动化能力边界（P0/P1/P2 实测）](notes/tooling/davinci-resolve-free-edition-automation.md) — 一句话结论：达芬奇免费版的外部脚本接口（scriptapp）封死，但「工作区 → 脚本」内部脚本可用，能全自动渲染出片；代价是码率不可控、调色 API 不可用，… `growing`
 
-## 视频创作方法(`video`) · 27 篇
+## 视频创作方法(`video`) · 28 篇
 
 - [案例拆解 · 10 分钟 Serpent Trail 走路 vlog（150–180 段素材 → 初剪 15 min → 终版 10 min + 每 10 分钟约 50 处音频缝合）](notes/video/case-serpent-trail-walkvlog-10min-20261114.md) — 一句话结论：这条 10 分钟走路 vlog 真正值得抄的不是节奏，是「工序」——素材 150–180 段先花一整天看完，剪到 15 分钟，再砍到 10 分钟；而… `growing`
 - [案例拆解 · 14 分 20 秒土耳其黑海徒步片（9 版迭代 / 373 个画面片段 / 音乐覆盖率从 1/5 升到 4/5 后刀数 +76%）](notes/video/case-turkiye-blacksea-14min-20261117.md) — 一句话结论：同一批素材、同一位作者，只把音乐覆盖率从「1/5」提到「4/5」，画面片段就从 247 个涨到 373 个、片长反而从 16:40 缩到 14:20… `growing`
@@ -95,6 +95,7 @@
 - [案例拆解 · 《烟火归心》南疆单人旅行记录（142 秒 / 116 镜 / 49 刀每分 / 全现场原声）](notes/video/case-nanjiang-yanhuo-142s-20261130.md) — 一句话结论：这是本库第一个「片长与自家 150–180 s 几乎重合、且带着完整逐镜数据」的叙事型旅行记录样本——142 秒塞了 116 个镜头（49.0 刀/… `growing`
 - [案例拆解 · 《看不见的顶峰》珠峰盲人登顶纪录电影（89 分钟 / 360+ 小时素材 / 登顶段零素材 → 48 秒黑场）](notes/video/case-invisible-summit-89min-20261129.md) — 一句话结论：这条片子补上的是本库一直缺的一块——"该拍的没拍到"怎么办。登顶过程一帧素材都没有（摄影师为让氧气下撤了，只剩夏尔巴手机拍的 10 秒），导演没有用… `growing`
 - [案例拆解 · 《香港四徑大步走》户外步道赛事纪录（101 分钟 / 200 小时素材 / 全序 assembly 24 小时）](notes/video/case-hk-fourtrails-101min-20261125.md) — 一句话结论：这条样本给的不是节奏参数，而是"筛选发生在哪一步"——导演先把 200 小时素材按事件先后铺成一条 24 小时的全序时间线（占素材 12%），再从这… `growing`
+- [案例拆解 · 山人物近（香港行山频道）37 分 40 秒嘉明湖片：行山 7 小时 → 剪片 70–100 小时](notes/video/case-shanren-tommi-37min-20261206.md) — 一句话结论：这是一条只有「工时」和「覆盖」两层能拿的样本——作者自报「行山 7 小时、剪片 70–100 小时」，折成 10–14 倍的「剪辑工时 ÷ 拍摄时长… `growing`
 - [案例拆解 · 沙坡头沙漠旅拍 3 分钟成片（3 min / 100 镜 / 500+ 段素材 / 前 10 秒黄金窗口）](notes/video/case-ningxia-desert-travelfilm-3min-20261120.md) — 一句话结论：一条 3 分钟的旅拍成片，职业旅拍师给的是「100 个镜头 + 500 多段素材」——也就是 1.8 秒/镜、33 刀/分、5 条素材出 1 镜；这… `growing`
 - [案例拆解 · 阿鼻貓ABCat《山系玩樂誌》20 分钟行山综艺片（4–6 h 素材 / 数十个分镜 / 2 天一条）](notes/video/case-abcat-hiking-20min-20261122.md) — 一句话结论：这条 20 分钟的行山片，4–6 小时素材压到 20 分钟（9–18:1，落在拣选型中位），却只花 2 天剪完——比同为 10 分钟量级的 case… `growing`
 - [案例拆解 · 香港行山频道 Joyee Walker（3–5 分钟路线片 / 4 小时全程单镜被判「不可剪」/ 开机点即切点）](notes/video/case-joyee-hk-hiking-3to5min-20261119.md) — 一句话结论：素材能不能剪，不取决于拍了多少，取决于每段素材内部有没有「事件边界」——同一个人、同一座山，全程开着 GoPro 录满 4 小时，被作者自己判定「压… `growing`
@@ -106,7 +107,7 @@
 - [《高性价比人生指南》交付包索引（合订本 / 精华版 / 速查表 / HTML）](notes/reading/howtolivebetter-kit-index.md) — 一句话结论：这是一套从开源书 eternity4719/HowToLiveBetter 结构化整理出来的「三件套 + 网页版」，共 4 个文件约 2.52 Mi… `growing`
 - [解决方案架构师修炼之道（原书第2版）· 书目卡](notes/reading/solutions-architects-handbook-2e.md) — 一句话结论：Packt《Solutions Architect's Handbook》第 2 版中译（机工社 2025-03，ISBN 978-7-111-76… `seedling`
 
-## 生活与资料(`life`) · 8 篇
+## 生活与资料(`life`) · 9 篇
 
 - [A 股日频多因子回测 · 实测结论（亏损主因是换手成本，不是因子无效）](notes/life/ashare-quant-backtest-findings.md) — 一句话结论：这套纯量价多因子在 12 只蓝筹上没有预测力（ICIR 仅 0.036，远低于 0.3 可用阈值）——但真正的杀手不是因子弱，而是换手成本：同样因子… `growing`
 - [A 股量化回测框架 · 交付包与产物索引](notes/life/ashare-quant-backtest-kit-index.md) — 一句话结论：这是一套约 700 行、不依赖重量级框架的 A 股日频多因子回测系统（4 个源码模块 + 自检探针 + 4 张图 + HTML 报告）；结论见 as… `growing`
@@ -114,6 +115,7 @@
 - [《徒步中国》50 条路线 · 公开轨迹包（结论篇）](notes/life/hiking-china-50-routes-gpx-pack.md) — 一句话结论：拿一本徒步书（《徒步中国》西苑出版社 2026-01，ISBN 9787515110578）的 50 条公开路线名，去匹配公开开源轨迹，最终 20 … `growing`
 - [《徒步中国》50 条路线轨迹包 · 交付包与产物索引](notes/life/hiking-china-50-routes-kit-index.md) — 一句话结论：这是一个「路线索引页 + 轨迹文件 + 打包 zip」三件式交付包（合计约 7.7 MB，zip 1.0 MB / 52 条目）；结论见 hikin… `growing`
 - [从化桂峰山 11-01 成片：28 段分镜与发布文案（含「无柿子镜头」交付口径）](notes/life/guifengshan-hike-1101-video-copy.md) — 一句话结论：11-01 桂峰山素材已切出 28 段可用分镜、文案已定稿，但整批原片里没有任何柿子镜头——标题主打「爬完下山吃柿子」写的是行程事实（老板口述）而非… `seedling`
+- [惠州罗四线（罗浮山—四方山）12-06 成片：36 镜 / 165 s 与发布文案（爬升三口径、无远景素材的处置）](notes/life/luofushan-hike-1206-video-copy.md) — 一句话结论：12-06 罗四线（17.20 km / 累计爬升 1407 m / 8h22m，全程大雾）用 280 分钟素材剪出 36 镜 / 165 s，压缩… `seedling`
 - [深圳大鹏排牙山 11-15 成片：29 段分镜（v3）与发布文案（含爬升双口径未闭合项）](notes/life/paiyashan-hike-1115-video-copy.md) — 一句话结论：11-15 排牙山成片已迭代到第 3 版——29 镜 / 157.58 s / 4K60 81 Mbps（1526 MB），比上一版 27 镜多切 … `seedling`
 - [贵州茅台 600519 · 基本面与估值单维度分析（2026-09-30）](notes/life/sh600519-fundamentals-2026-09-30.md) — 一句话结论：质地优质 · 估值低估 —— 属"高质量、低增长型的类债券资产"，但低估是对成长性转负的合理定价，修复需基本面企稳确认；成长性是唯一显著短板（五维评… `seedling`
 

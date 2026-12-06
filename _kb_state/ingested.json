@@ -36,10 +36,10 @@
     "size": 11148
   },
   "deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md": {
-    "ingested_at": "2026-11-25 01:00",
+    "ingested_at": "2026-12-07 01:02",
     "note": "notes/infra/windows-tdr-bugcheck-0x116-20261124.md",
-    "sha256": "a4f288d3c44b7862546ba989d5f355ad225c2ec6c2acb5829da1a70e94a9c6e2",
-    "size": 6119
+    "sha256": "16225be6f43ec91168c03644136d67fc8ada25098aba4ecb4cf1c5b24d57379a",
+    "size": 8859
   },
   "deliverables/dsh-plugins/dsh-plugin-install-verified-2026-09-29.md": {
     "ingested_at": "2026-09-30 01:19",
@@ -587,6 +587,12 @@
     "sha256": "cac4c8027f6ebf976a4122e1459ee675ee7fda9be6078e6f6483108be441c4bf",
     "size": 3073
   },
+  "video-pipeline/media/cache/storyboard_1206.md": {
+    "ingested_at": "2026-12-07 01:02",
+    "note": "notes/life/luofushan-hike-1206-video-copy.md",
+    "sha256": "c3b4a784ee6a53014f4823c24a6bf18ba20816849168acd27b49524f1a249fbb",
+    "size": 4935
+  },
   "video-pipeline/media/out/hike_1101_copy.md": {
     "ingested_at": "2026-11-05 01:01",
     "note": "notes/life/guifengshan-hike-1101-video-copy.md",
@@ -610,6 +616,18 @@
     "note": "notes/tooling/vp-preaudit-material-inventory.md",
     "sha256": "05ad6fbf6767f7b4dbe36996abe9dcd077f7582416d60855847e763294de26b2",
     "size": 6091
+  },
+  "video-pipeline/media/out/hike_1206_copy.md": {
+    "ingested_at": "2026-12-07 01:02",
+    "note": "notes/life/luofushan-hike-1206-video-copy.md",
+    "sha256": "f8b7af0c89e7f3f33a492f25d5b2f2622240bac07dcd9423040209a7cf1d9f74",
+    "size": 1798
+  },
+  "video-pipeline/media/out/hike_1206_preaudit.md": {
+    "ingested_at": "2026-12-07 01:02",
+    "note": "notes/tooling/vp-preaudit-material-inventory.md",
+    "sha256": "18f18de90f6835fd6c0ebcfeeeb947d9012e6d56a8dc433b0d7968df537004f9",
+    "size": 7310
   },
   "video-pipeline/media/out/smoke1028_preaudit.md": {
     "ingested_at": "2026-11-09 01:01",
