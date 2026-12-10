@@ -1,7 +1,7 @@
 # 索引
 
 > 本文件由 `tools/build_index.py` 自动生成，**请勿手改**。
-> 最后更新:2026-12-10 · 共 101 篇
+> 最后更新:2026-12-11 · 共 102 篇
 
 ## 业务与立项(`business`) · 44 篇
 
@@ -70,7 +70,7 @@
 - [技能一致性体检 · 把技能里的「实测」断言逐条真跑（2026-09-27）](notes/tooling/skill-env-consistency-audit-20260927.md) — 一句话结论：体检方法是「把 SKILL.md 里每一条『实测』断言拆出来、逐条对本机真跑一次」；结果是自建的 multi-agent-cli-orchestra… `growing`
 - [达芬奇 Resolve 免费版 · 脚本自动化能力边界（P0/P1/P2 实测）](notes/tooling/davinci-resolve-free-edition-automation.md) — 一句话结论：达芬奇免费版的外部脚本接口（scriptapp）封死，但「工作区 → 脚本」内部脚本可用，能全自动渲染出片；代价是码率不可控、调色 API 不可用，… `growing`
 
-## 视频创作方法(`video`) · 31 篇
+## 视频创作方法(`video`) · 32 篇
 
 - [案例拆解 · 10 分钟 Serpent Trail 走路 vlog（150–180 段素材 → 初剪 15 min → 终版 10 min + 每 10 分钟约 50 处音频缝合）](notes/video/case-serpent-trail-walkvlog-10min-20261114.md) — 一句话结论：这条 10 分钟走路 vlog 真正值得抄的不是节奏，是「工序」——素材 150–180 段先花一整天看完，剪到 15 分钟，再砍到 10 分钟；而… `growing`
 - [案例拆解 · 14 分 20 秒土耳其黑海徒步片（9 版迭代 / 373 个画面片段 / 音乐覆盖率从 1/5 升到 4/5 后刀数 +76%）](notes/video/case-turkiye-blacksea-14min-20261117.md) — 一句话结论：同一批素材、同一位作者，只把音乐覆盖率从「1/5」提到「4/5」，画面片段就从 247 个涨到 373 个、片长反而从 16:40 缩到 14:20… `growing`
@@ -84,6 +84,7 @@
 - [案例拆解 · 88 分钟珠峰登山纪录电影《喜马拉雅天梯》（700 小时素材 → 88 分钟，压缩比 ≈477:1，4 年跨度）](notes/video/case-himalaya-ladder-88min-20261116.md) — 一句话结论：这条片子把「压缩比」从两档扩成三档，并给出一个可统一核算的算式——压缩比 ≈ 日均素材量 × 拍摄天数 ÷ 成片时长；它同时暴露了此前八个样本全都没… `growing`
 - [案例拆解 · HAYDUKE 四集徒步纪录片（20TB / 4 机位 / 首剪长片后把时长翻倍 / 生死段 60 秒不切）](notes/video/case-hayduke-thruhike-4part-20261118.md) — 一句话结论：在「观众等结果」的段落里，最长的一刀可以到 60 秒、且不加音乐——密度是开场段与信息段的工具，不是全片的工具；片长也不是目标，而是结构定完之后的余… `growing`
 - [案例拆解 · Tyler Fox《The Pacific Crest Trail in Three Minutes》（142 天 / 每天 1 秒 / 3 分钟）](notes/video/case-pct-onesec-3min-20261123.md) — 一句话结论：这条片把「密度」和「切点数」拆成了两个可以分开拧的旋钮——两版成片切点总数一模一样（≈142 刀，一天一刀），片长从 7:06 砍到 3:00，密度… `growing`
+- [案例拆解 · 《2600 Miles in 4 Minutes》PCT 每英里一张自拍（4 分钟 / 2,660 帧 / 5 个月 / 采样锚＝里程标）](notes/video/case-pct-selfie-mile-4min-20261210.md) — 一句话结论：本库第二个「逐格 / 等间隔采样」样本，但采样锚从"时间"换成了"物证"——每走完一整个英里就在步道上拍一张自拍，2,660 英里 = 2,660 … `growing`
 - [案例拆解 · 《Ghosts of Superior: Ep1》Lake Superior 三日徒步拆四集（31 分 14 秒 / 4–12 小时素材 / 12–30 小时剪辑）](notes/video/case-bushtreck-historyhike-31min-20261128.md) — 一句话结论：这条片子给的不是节奏参数，而是三件"口径"上的事——① 日落／营地用多机位定点延时补段落，延时是机内压缩，它让压缩比的分子（素材秒数）失去可比性，报… `growing`
 - [案例拆解 · 《Into Wild Ecuador》厄瓜多尔四座火山 46 分 41 秒（12 h 素材 / 无旁白 / 多目的地单片）](notes/video/case-ecuador-wild-hoek-46min-20261205.md) — 一句话结论：这是本库第一个「多目的地单片」样本——四段（1 座独攀 + 3 座跟团）各自有独立终点，段长却被压成几乎等长（9:26 / 11:12 / 12:1… `growing`
 - [案例拆解 · 《Losing Light》Long Trail FKT 徒步纪录片（13 分 39 秒 / 5 天自拍 / 360 全景一条出多镜）](notes/video/case-losinglight-longtrail-13min-20261201.md) — 一句话结论：这是本库第一条「素材余量不在时间维、而在取景维」的样本——同一段 360 全景素材，剪辑端可以取"正脸 / 正前方所见 / 脚下"三个景别，剪辑师的… `growing`
