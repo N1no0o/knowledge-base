@@ -1,7 +1,7 @@
 # 索引
 
 > 本文件由 `tools/build_index.py` 自动生成，**请勿手改**。
-> 最后更新:2026-12-19 · 共 104 篇
+> 最后更新:2026-12-20 · 共 104 篇
 
 ## 业务与立项(`business`) · 44 篇
 
@@ -52,8 +52,8 @@
 
 ## 基础设施与网络(`infra`) · 2 篇
 
+- [Windows 本机崩溃持续跟踪：NVIDIA 621.24 0x116 TDR 三次 → 12-19 一天 6 次无转储硬挂（取证判据与处置顺序）](notes/infra/windows-tdr-bugcheck-0x116-20261124.md) — 一句话结论：11-24 的"无蓝屏自动重启"已定案为 NVIDIA 621.24 驱动 TDR 恢复失败触发 BugCheck 0x116（参数 3 = 0xC… `growing`
 - [代理节点轮换技能（proxy-node-rotation）打包索引](notes/infra/proxy-node-rotation-bundle.md) — 一句话结论：这是一份可复用的 WorkBuddy 技能包——把「阿里云 ECS 上 v2rayN/xray 节点轮换」的整套流程（SKILL.md + 配置样例… `growing`
-- [意外重启定案：NVIDIA 621.24 驱动 TDR 恢复失败（BugCheck 0x116）现场诊断法](notes/infra/windows-tdr-bugcheck-0x116-20261124.md) — 一句话结论：无蓝屏界面的"自动重启"不是电源故障、也不是 Windows Update，本次直接原因是显卡驱动 TDR 恢复失败触发内核 BugCheck 0x… `growing`
 
 ## 工具链与自动化(`tooling`) · 12 篇
 
@@ -121,7 +121,7 @@
 - [《徒步中国》50 条路线 · 公开轨迹包（结论篇）](notes/life/hiking-china-50-routes-gpx-pack.md) — 一句话结论：拿一本徒步书（《徒步中国》西苑出版社 2026-01，ISBN 9787515110578）的 50 条公开路线名，去匹配公开开源轨迹，最终 20 … `growing`
 - [《徒步中国》50 条路线轨迹包 · 交付包与产物索引](notes/life/hiking-china-50-routes-kit-index.md) — 一句话结论：这是一个「路线索引页 + 轨迹文件 + 打包 zip」三件式交付包（合计约 7.7 MB，zip 1.0 MB / 52 条目）；结论见 hikin… `growing`
 - [从化桂峰山 11-01 成片：28 段分镜与发布文案（含「无柿子镜头」交付口径）](notes/life/guifengshan-hike-1101-video-copy.md) — 一句话结论：11-01 桂峰山素材已切出 28 段可用分镜、文案已定稿，但整批原片里没有任何柿子镜头——标题主打「爬完下山吃柿子」写的是行程事实（老板口述）而非… `seedling`
-- [惠州罗四线（罗浮山—四方山）12-06 成片：36 镜 / 165 s 与发布文案（爬升三口径、无远景素材的处置）](notes/life/luofushan-hike-1206-video-copy.md) — 一句话结论：12-06 罗四线（17.20 km / 累计爬升 1407 m / 8h22m，全程大雾）用 280 分钟素材剪出 36 镜 / 165 s，压缩… `seedling`
+- [惠州罗四线（罗浮山—四方山）12-06 成片修订版：39 镜 / 182.8 s 与发布文案（爬升三口径、标牌刻度、文案不能凭缩略图猜）](notes/life/luofushan-hike-1206-video-copy.md) — 一句话结论：12-06 罗四线（17.20 km / 累计爬升 1627 m 设备读数 / 8h22m，全程大雾）成片于 12-19 修订为 39 镜 / 18… `seedling`
 - [深圳大鹏排牙山 11-15 成片：29 段分镜（v3）与发布文案（含爬升双口径未闭合项）](notes/life/paiyashan-hike-1115-video-copy.md) — 一句话结论：11-15 排牙山成片已迭代到第 3 版——29 镜 / 157.58 s / 4K60 81 Mbps（1526 MB），比上一版 27 镜多切 … `seedling`
 - [贵州茅台 600519 · 基本面与估值单维度分析（2026-09-30）](notes/life/sh600519-fundamentals-2026-09-30.md) — 一句话结论：质地优质 · 估值低估 —— 属"高质量、低增长型的类债券资产"，但低估是对成长性转负的合理定价，修复需基本面企稳确认；成长性是唯一显著短板（五维评… `seedling`
 
