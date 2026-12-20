@@ -36,10 +36,10 @@
     "size": 11148
   },
   "deliverables/diagnostics/2026-11-24-windows-crash-bugcheck-0x116.md": {
-    "ingested_at": "2026-12-20 01:04",
+    "ingested_at": "2026-12-21 01:01",
     "note": "notes/infra/windows-tdr-bugcheck-0x116-20261124.md",
-    "sha256": "50b624b165d690c092a4d0e3383c51ade1f2949d6377401ff03fff6179305695",
-    "size": 15137
+    "sha256": "3900b41a4c9045309cfdd3f63cc38b28852e1410f372acba301674c425a026fb",
+    "size": 20248
   },
   "deliverables/dsh-plugins/dsh-plugin-install-verified-2026-09-29.md": {
     "ingested_at": "2026-09-30 01:19",
@@ -618,10 +618,10 @@
     "size": 6091
   },
   "video-pipeline/media/out/hike_1206_copy.md": {
-    "ingested_at": "2026-12-20 01:04",
+    "ingested_at": "2026-12-21 01:01",
     "note": "notes/life/luofushan-hike-1206-video-copy.md",
-    "sha256": "e2b9ac35414ff9eecc6838cc9d20fe847cc4ad2d51122ab3982baaf0cbe2c831",
-    "size": 1806
+    "sha256": "a48189a0f6ee2118875e768ce743d760eee320a001308cc8a2d09d5454c910a8",
+    "size": 1721
   },
   "video-pipeline/media/out/hike_1206_preaudit.md": {
     "ingested_at": "2026-12-07 01:02",
