@@ -581,6 +581,12 @@
     "sha256": "7fc4e8d7151041996d6509d9ffbaa0bb7c78b059b004f3401743cf60350b030b",
     "size": 112748
   },
+  "video-pipeline/media/cache/rules_1206.md": {
+    "ingested_at": "2026-12-30 01:01",
+    "note": "notes/life/luofushan-hike-1206-video-copy.md",
+    "sha256": "834b53fdf776ec597d8570b2396c83b69e8b6b281f78b5bf73c2d838e2daac78",
+    "size": 2397
+  },
   "video-pipeline/media/cache/storyboard.md": {
     "ingested_at": "2026-11-20 01:01",
     "note": "notes/life/paiyashan-hike-1115-video-copy.md",

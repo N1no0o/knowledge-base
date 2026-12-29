@@ -1,0 +1,187 @@
+# 徒步视频 · 可执行规则表（唯一事实源）
+# 说明：只收「可量化、能映射到剪辑参数」的结论。散文式观察留在 case 页与总纲页，不进这里。
+# 字段：
+#   id        规则编号（R-<域>-<序号>）
+#   title     一句话规则
+#   level     block（机检不过 → 阻断出片）| warn（提示不阻断）| manual（人工项，需在清单里签字）
+#   scope     适用条件：min_dur / max_dur（成片秒数区间）；style（旁白驱动 / 无旁白）
+#   metric    由 vp.kb_check 计算的指标名（见 kb_check.py METRICS）
+#   op        >= | <= | == | between
+#   value     阈值（between 时为 [lo, hi]）
+#   source    知识来源（case 日期 / 页码）
+#   confidence 高 / 中 / 低
+#   evidence  自家验证情况
+#   action    不达标时怎么改
+# 可用指标（vp/kb_check.py 支持；新增规则只能用这些 metric）：
+#   total_sec / n_shots / avg_shot_sec / hook_end_sec / hook_window_limit_sec /
+#   cuts_in_first_10s / first4_avg_sec / first4_max_sec / open_ratio / shot_sec_range /
+#   speed_kinds / speed_range / cuts_per_min / narration_sec / narration_ratio /
+#   stage_speed_avg:<阶段>（出发|爬升|拔高|登顶|下山|收尾）
+# 流程：vp.kb_rules make → vp.kb_check → _p2_build（无 rules_check 或 blocked=true 拒出片）
+version: 1
+updated: 2026-12-29
+rules:
+  - id: R-HOOK-01
+    title: 前 10 秒内切点不少于 3 个
+    level: block
+    scope: {min_dur: 60, max_dur: 240}
+    metric: cuts_in_first_10s
+    op: ">="
+    value: 3
+    source: 11-20 宁夏沙漠旅拍 / 11-24 奔跑吧大叔（钩子窗口 ≈ 片长×5–6%）
+    confidence: 中
+    evidence: 外部 2 例；自家 0 例
+    action: 把开场镜压到 ≤3.3s，或前 10 秒多切一刀
+
+  - id: R-HOOK-02
+    title: 钩子镜头结束时间不超过窗口上限（max(10s, 片长×6%)，封顶 25s）
+    level: warn
+    scope: {min_dur: 60, max_dur: 400}
+    metric: hook_end_sec
+    op: "<="
+    value: hook_window_limit_sec
+    source: 11-24 奔跑吧大叔
+    confidence: 中
+    evidence: 外部 2 例；自家 0 例
+    action: 缩短首镜或把结论前置句拆短
+
+  - id: R-OPEN-01
+    title: 开篇前 4 镜平均镜长 ≤ 全片均值的 0.7 倍
+    level: block
+    scope: {min_dur: 60, max_dur: 300}
+    metric: open_ratio
+    op: "<="
+    value: 0.7
+    source: 11-30 南疆《烟火归心》
+    confidence: 中
+    evidence: 外部 1 例；自家 0 例
+    action: 把开场 4 镜压短（同步缩短开场旁白），或把中段长镜拉长抬高均值
+
+  - id: R-DUR-01
+    title: 成片时长落在 150–180 秒（自家基线）
+    level: warn
+    scope: {min_dur: 1, max_dur: 99999}
+    metric: total_sec
+    op: between
+    value: [150, 180]
+    source: 11-08 自家基线（时长 90–180 秒）
+    confidence: 中
+    evidence: 自家 11-01 / 11-15 / 12-06 三片
+    action: 超长优先压中段静态镜；不足 150s 补过渡镜
+
+  - id: R-DENSITY-01
+    title: 旁白驱动片单镜输出时长 2.5–10 秒
+    level: block
+    scope: {min_dur: 60, max_dur: 300, style: 旁白驱动}
+    metric: shot_sec_range
+    op: between
+    value: [2.5, 10.0]
+    source: 11-08 知识库第四节 / 11-09 OPC（口播型下限低于 3s）
+    confidence: 中
+    evidence: 自家 11-15 排牙山 2.3–7.5s、12-06 罗四线 2.8–7.0s
+    action: 过长镜拆句拆镜；过短镜合并或放慢
+
+  - id: R-SPEED-01
+    title: 全片倍率种类 ≥ 3，禁止全片 1.0× 匀速
+    level: block
+    scope: {min_dur: 60, max_dur: 99999}
+    metric: speed_kinds
+    op: ">="
+    value: 3
+    source: 11-08 知识库第四节（必须变速）
+    confidence: 高
+    evidence: 自家 11-15 / 12-06 均 6 档
+    action: 按阶段套六档变速表
+
+  - id: R-SPEED-02
+    title: 登顶段平均倍率 ≤ 0.8（慢放放大情绪）
+    level: warn
+    scope: {min_dur: 60, max_dur: 400}
+    metric: "stage_speed_avg:登顶"
+    op: "<="
+    value: 0.8
+    source: 11-08 知识库第四节变速档位表
+    confidence: 中
+    evidence: 自家 11-15 / 12-06 登顶段 0.65–0.69
+    action: 登顶镜降速到 0.65 左右
+
+  - id: R-SPEED-03
+    title: 出发段平均倍率 ≥ 1.2（信息量低，加速）
+    level: warn
+    scope: {min_dur: 60, max_dur: 400}
+    metric: "stage_speed_avg:出发"
+    op: ">="
+    value: 1.2
+    source: 11-08 知识库第四节变速档位表
+    confidence: 中
+    evidence: 自家 12-06 出发段 1.30
+    action: 出发/村道段提到 1.3×
+
+  - id: R-NAR-01
+    title: 旁白（含原声口播）总时长占全片 ≤ 85%
+    level: block
+    scope: {min_dur: 60, max_dur: 400, style: 旁白驱动}
+    metric: narration_ratio
+    op: "<="
+    value: 0.85
+    source: 12-02 Mile…Mile & a Half（人声 >85% 有风险）
+    confidence: 中
+    evidence: 外部 1 例；自家 12-06 为 75%
+    action: 砍掉解释性句子，留环境声呼吸位
+
+  - id: R-NAR-02
+    title: 旁白（含原声口播）总时长占全片 ≥ 50%
+    level: warn
+    scope: {min_dur: 60, max_dur: 400, style: 旁白驱动}
+    metric: narration_ratio
+    op: ">="
+    value: 0.5
+    source: skill 默认 NARRATION_COVERAGE 0.62
+    confidence: 低
+    evidence: 经验值
+    action: 补一两句过渡句
+
+  - id: R-RHYTHM-01
+    title: 切点密度 ≥ 15 刀/分（无口播/高密度参照；与 R-DENSITY-01 冲突时保 DENSITY）
+    level: warn
+    scope: {min_dur: 60, max_dur: 300}
+    metric: cuts_per_min
+    op: ">="
+    value: 15
+    source: 11-15 排牙山复盘（10.3 刀/分低于 15–25 区间）/ 11-30 南疆 49 刀/分
+    confidence: 低
+    evidence: 与 3–10s/镜 的口播口径冲突，仅作提示
+    action: 砍旁白句子或拆镜
+
+  - id: R-VOICE-01
+    title: 逐镜检查原声轨——含人声说话的镜头不得原声高音量铺出
+    level: manual
+    scope: {min_dur: 60, max_dur: 99999}
+    metric: manual
+    value: 原声含说话 → 压低或整段消；画面人物口型与旁白不打架
+    source: 12-27 金针山（渲染前检查原声轨）
+    confidence: 低
+    evidence: 外部 1 例；自家 12-19 片尾改为原声口播（有意保留）
+    action: 改 amb 音量或在清单里写明例外
+
+  - id: R-TRUTH-01
+    title: 不得把别的时段画面剪成"当时发生了"；缺关键画面用同段机位/空镜/字幕补
+    level: manual
+    scope: {min_dur: 60, max_dur: 99999}
+    metric: manual
+    value: 逐镜核对文案所指事件确实发生在本镜画面内
+    source: 12-29 赤心巔峰
+    confidence: 中
+    evidence: 自家 12-19 被老板退回 12 处的教训
+    action: 回看原片找对应画面，找不到就改文案
+
+  - id: R-STRUCT-01
+    title: 全片能用一句话说出"矛盾/经过"（片段式结构）
+    level: manual
+    scope: {min_dur: 60, max_dur: 240}
+    metric: manual
+    value: 交付说明里写出一句话的矛盾
+    source: 11-24 奔跑吧大叔（片段式：一段经过 + 一个矛盾）
+    confidence: 低
+    evidence: 外部 1 例
+    action: 找不到矛盾就换主线或换钩子句

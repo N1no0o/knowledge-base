@@ -2,8 +2,8 @@
 title: 惠州罗四线（罗浮山—四方山）12-06 成片修订版：39 镜 / 182.8 s 与发布文案（爬升三口径、标牌刻度、文案不能凭缩略图猜）
 tags: [徒步, 视频文案, 分镜, 罗浮山, 罗四线, 惠州, 飞云顶, video-pipeline]
 created: 2026-12-07
-updated: 2026-12-21
-source: D:/AI/my_project/video-pipeline/media/out/hike_1206_copy.md（1.7 KB / 1,721 B，2026-12-20 08:28，修订版 v2 发布文案·12-20 文案二修）｜D:/AI/my_project/video-pipeline/media/cache/storyboard_1206.md（4.4 KB / 4,543 B，2026-12-19 22:42，v2 39 镜分镜表）｜素材侧账本 D:/AI/my_project/video-pipeline/media/out/hike_1206_preaudit.md（7.1 KB，2026-12-06 23:26）｜成片工程读数见 [[short-video-viral-patterns]] 2026-12-19 样本行
+updated: 2026-12-30
+source: D:/AI/my_project/video-pipeline/media/out/hike_1206_copy.md（1.7 KB / 1,721 B，2026-12-20 08:28，修订版 v2 发布文案·12-20 文案二修）｜D:/AI/my_project/video-pipeline/media/cache/storyboard_1206.md（4.4 KB / 4,543 B，2026-12-19 22:42，v2 39 镜分镜表）｜素材侧账本 D:/AI/my_project/video-pipeline/media/out/hike_1206_preaudit.md（7.1 KB，2026-12-06 23:26）｜规则机检 D:/AI/my_project/video-pipeline/media/cache/rules_1206.md（2.3 KB，2026-12-29 14:17，film=1206 知识采用清单，对 notes/video/hike-rules.yaml 14 条规则机检）｜成片工程读数见 [[short-video-viral-patterns]] 2026-12-19 样本行
 status: seedling
 ---
 
@@ -106,6 +106,23 @@ status: seedling
 - GPX 同名重复第 **三次** 连续出现（11-01、11-15、12-06 均 ×2）⇒ 判为流水线采集 GPX 的系统性重复计数，待修（不影响读数）。详见 [[vp-preaudit-material-inventory]]。
 - 素材条数与"可用画面表"的对应关系未逐条核对（分镜表 0001–0036 与 preaudit 录制顺序编号两套编号未交叉验证）。
 - 旁白时长占比未在修订版材料中给出（总纲只给 34 句 / 覆盖 38/39）；v1 的 75%（124.3 s / 165 s）不可直接沿用。
+
+## 七、12-29 规则机检（`vp.kb_check`，film=1206）
+
+2026-12-29 14:17 流水线按 `notes/video/hike-rules.yaml`（14 条中适用 **14** 条；成片口径 182.8 s / 旁白驱动）生成本片《知识采用清单》（`video-pipeline/media/cache/rules_1206.md`，2.3 KB），**机检结果：7 PASS / 4 FAIL / 3 MANUAL**：
+
+| 规则 | 级别 | 判据 | 机检 |
+|---|---|---|---|
+| R-HOOK-01 前 10 秒切点 ≥3 | **block** | cuts_in_first_10s >= 3 | **FAIL** |
+| R-OPEN-01 开场占比 ≤0.7 | **block** | open_ratio <= 0.7 | **FAIL** |
+| R-DUR-01 时长 150–180 s | warn | total_sec between 150–180 | **FAIL**（182.8 s 超上限） |
+| R-RHYTHM-01 密度 ≥15 刀/分 | warn | cuts_per_min >= 15 | **FAIL**（≈12.8 刀/分，与本页口径一致） |
+| 其余 7 条（HOOK-02 / DENSITY-01 / SPEED-01~03 / NAR-01~02） | — | — | PASS |
+| VOICE-01 / TRUTH-01 / STRUCT-01 | manual | 原声压口型 / 逐镜核实 / 交付说明写矛盾 | MANUAL（待人工签字） |
+
+- **两条 block 未过** ⇒ 按流水线流程（`kb_rules make → kb_check → _p2_build`，无 `rules_check` 或 `blocked=true` 拒出片）该版**在机检口径下处于阻断状态**；清单"本次落点（剪辑者填）"列 14 条全空，说明清单尚未回填闭环。
+- ⚠️ **口径冲突待核实**：本页第二节写"钩子前 10 秒 3 刀"，机检 R-HOOK-01 却 FAIL —— 可能机检按首镜切点计法不同（如首切点从 0 起算 / 第 4 刀落在 10 s 外），需核对 `vp/kb_check.py` 的 cuts_in_first_10s 定义后再改口径，暂不改动上文。
+- `open_ratio` 的定义与整段开场占比有关，本页此前未记录该指标 ⇒ 后续成片应把 `open_ratio` / `cuts_in_first_10s` 两项测量值写进分镜复核表。
 
 ## 相关
 
