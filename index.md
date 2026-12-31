@@ -1,7 +1,7 @@
 # 索引
 
 > 本文件由 `tools/build_index.py` 自动生成，**请勿手改**。
-> 最后更新:2026-12-31 · 共 115 篇
+> 最后更新:2027-01-01 · 共 116 篇
 
 ## 业务与立项(`business`) · 44 篇
 
@@ -70,7 +70,7 @@
 - [技能一致性体检 · 把技能里的「实测」断言逐条真跑（2026-09-27）](notes/tooling/skill-env-consistency-audit-20260927.md) — 一句话结论：体检方法是「把 SKILL.md 里每一条『实测』断言拆出来、逐条对本机真跑一次」；结果是自建的 multi-agent-cli-orchestra… `growing`
 - [达芬奇 Resolve 免费版 · 脚本自动化能力边界（P0/P1/P2 实测）](notes/tooling/davinci-resolve-free-edition-automation.md) — 一句话结论：达芬奇免费版的外部脚本接口（scriptapp）封死，但「工作区 → 脚本」内部脚本可用，能全自动渲染出片；代价是码率不可控、调色 API 不可用，… `growing`
 
-## 视频创作方法(`video`) · 45 篇
+## 视频创作方法(`video`) · 46 篇
 
 - [案例拆解 · 10 分钟 Serpent Trail 走路 vlog（150–180 段素材 → 初剪 15 min → 终版 10 min + 每 10 分钟约 50 处音频缝合）](notes/video/case-serpent-trail-walkvlog-10min-20261114.md) — 一句话结论：这条 10 分钟走路 vlog 真正值得抄的不是节奏，是「工序」——素材 150–180 段先花一整天看完，剪到 15 分钟，再砍到 10 分钟；而… `growing`
 - [案例拆解 · 14 分 20 秒土耳其黑海徒步片（9 版迭代 / 373 个画面片段 / 音乐覆盖率从 1/5 升到 4/5 后刀数 +76%）](notes/video/case-turkiye-blacksea-14min-20261117.md) — 一句话结论：同一批素材、同一位作者，只把音乐覆盖率从「1/5」提到「4/5」，画面片段就从 247 个涨到 373 个、片长反而从 16:40 缩到 14:20… `growing`
@@ -97,6 +97,7 @@
 - [案例拆解 · 《PACK & SOUL》阿帕拉契亚小径 7 集纪录片（原定 90 分钟单片 → 被路线断点改判为 7×30 min，总长 ×2.33，剪辑一年）](notes/video/case-pack-and-soul-7ep-20261219.md) — 一句话结论：一条原打算剪成 90 分钟单片的长线片，剪到一半被"素材自带的路线断点"改判成 7 集 × 30 分钟（总长 210 分钟，×2.33）——集边界不… `growing`
 - [案例拆解 · 《SILENCE》瑞士阿尔卑斯 2 周独行穿越（8 分 56 秒 / 7 小时素材 / 压缩比 47:1）](notes/video/case-dreamduo-silence-9min-20261126.md) — 一句话结论：这条片子给的不是节奏参数，而是"首镜到底有多贵"和"压缩比到底由谁决定"——2 周 100 英里的素材（7 小时）剪成 8 分 56 秒（47:1）… `growing`
 - [案例拆解 · 《Solace》(On | Solace – Running the Alps in 30 days) 阿尔卑斯 Via Alpina 2,650 km / 30 天 FKT 纪录片（45 min / 100+ h 素材 / 2 人 crew 跟拍 5 周 / 8 周硬截止 / 原定 20 min）](notes/video/case-solace-viaalpina-45min-20261228.md) — 一句话结论：On Running 出资、HillTON 制作的 45 分钟 FKT 纪录片，2 人 crew（导演兼摄影 + 摄影助理）住面包车跟拍 5 周，带… `growing`
+- [案例拆解 · 《The Climb to Katahdin》阿帕拉契亚小径 2,100 mi / 6.5 个月纪录长片（98 min / 100+ h 素材＝80 h 手持＋20 h 狗背机 / 8 个月剪辑 / 一池三交付）](notes/video/case-climb-to-katahdin-98min-20261231.md) — 一句话结论：Coltin Calloway 2012-04-01 从 Springer Mountain 北向出发，用「胸带手持＋狗背 action cam」两… `growing`
 - [案例拆解 · 《The Green Tunnel》阿帕拉契亚小径 4–5 分钟逐格片（每天 24 张 / 4,000+ 张 / 6 个月）](notes/video/case-green-tunnel-stopmotion-5min-20261208.md) — 一句话结论：这是本库第一个「逐格 / 等间隔采样」样本——6 个月每天固定拍 24 张（连续 24 步），攒下 4,000+ 张反转片，按约 13–17 fps… `growing`
 - [案例拆解 · 《Walk Pro》云南 1800 km 旅行短片（80 镜 / 每镜 4 拍 / 切点全落在运动模糊处）](notes/video/case-yunnan-walkpro-1800km-20261121.md) — 一句话结论：这条片子把「节奏」整个前移到了拍摄端——不是先拍再按音乐切，而是开机前就定好"每镜 4 拍、按左旋/左甩/右甩/上甩/下甩依次运动"，80 个镜头的… `growing`
 - [案例拆解 · 《出塞·徒步黔西》45 分 38 秒（300 分钟素材 / 40 余小时剪辑 / 8 天全周期 / 系列片长模板）](notes/video/case-chusai-qianxi-45min-20261207.md) — 一句话结论：这是本库第一条「系列化产出」样本——它的片长不是素材剪完剩下的余量，而是同系列前几集已经跑通的「槽位」（6 集里 5 集落在 41–53 分钟，带宽… `growing`
